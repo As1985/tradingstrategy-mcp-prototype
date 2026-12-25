@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradingstrategy-mcp-prototype"
+version = "0.1.0"
+description = "Minimal 3-tool MCP server prototype for Trading Strategy's public Open DeFi API."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+fastmcp = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+tradingstrategy-mcp = "tradingstrategy_mcp_server:serve_stdio"
+
+[tool.setuptools]
+py-modules = ["tradingstrategy_mcp_server"]
